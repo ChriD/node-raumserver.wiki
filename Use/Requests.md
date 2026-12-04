@@ -1,0 +1,99 @@
+# Available requests
+
+All requests are called as described in [How to use the server](Usage):
+
+```
+http://<server-ip>:8080/raumserver/controller/<request>?id=<room>&<parameters>
+```
+
+Unless stated otherwise, every request accepts these parameters:
+
+| Parameter | Description |
+|---|---|
+| `id` | room name or UDN. **If left out, the request is executed for all zones!** |
+| `scope` | `room` to act on the room only. Default: the whole zone of the room |
+| `confirm` | `1` to wait until the Raumfeld system has confirmed the change |
+
+Boolean parameters like `relative` are switched on with `1`.
+
+## Playback
+These requests always act on the zone. `scope=room` is not allowed.
+
+| Request | Parameters | Description |
+|---|---|---|
+| `play` | | start playback |
+| `pause` | | pause playback |
+| `stop` | | stop playback |
+| `togglePlayPause` | | pause if playing, otherwise play |
+| `next` | | next track |
+| `prev` | | previous track |
+| `seek` | `value`: position in seconds, `relative` | jump to a position in the current track. With `relative=1` the UPnP seek mode REL_TIME is used instead of ABS_TIME |
+| `seekToTrack` | `trackNumber` (starting at 1) or `trackIndex` (starting at 0) | jump to a track in the current play list |
+| `setPlayMode` | `mode`: `NORMAL`, `SHUFFLE`, `REPEAT_ONE`, `REPEAT_ALL`, `RANDOM` or `DIRECT_1` | set the play mode |
+| `sleepTimer` | `secondsUntilSleep`, `secondsForVolumeRamp` | stop playback after the given time, fading out the volume over `secondsForVolumeRamp` seconds. `secondsUntilSleep=0` cancels the timer |
+
+## Load music
+These requests always act on the zone. `scope=room` is not allowed.
+
+| Request | Parameters | Description |
+|---|---|---|
+| `loadUri` | `value`: URL | play a stream or file from a URL, e.g. a web radio stream |
+| `loadPlaylist` | `value`: playlist name, `trackNumber` (default 1) | play a Raumfeld playlist |
+| `loadContainer` | `value`: container id, `trackNumber` (default 1) | play a container (e.g. an album) of the media server. The ids can be found with `getMediaList` |
+| `loadSingle` | `value`: item id | play a single item (e.g. a track or radio station) of the media server |
+| `loadShuffle` | `value`: container id, `selection` | play a container in shuffle mode |
+| `loadLineIn` | `room` or `value`: room name | play the line in of the given room |
+| `AddCurrentItemToPlaylist` | `playlist`: playlist name | add the track which is playing to a playlist. Note the capital A |
+
+## Volume
+
+| Request | Parameters | Description |
+|---|---|---|
+| `setVolume` | `value`: 0-100, `relative`, `equalRooms` | set the volume. With `relative=1`, `value` is added to the current volume (negative values lower it). With `equalRooms=1`, all rooms of the zone are set to the same volume |
+| `volumeUp` | `value`: step (default 1) | raise the volume by `value` |
+| `volumeDown` | `value`: step (default 1) | lower the volume by `value` |
+| `fadeToVolume` | `value`: 0-100, `duration`: ms, `relative` | change the volume slowly over `duration`. With `relative=1` the duration is ignored |
+| `mute` | `value`: `1` (default) or `0` | mute or unmute |
+| `unMute` | | unmute |
+| `toggleMute` | | mute if unmuted, otherwise unmute |
+
+**Note:** in version 0.1.9 and older, `volumeUp` and `volumeDown` without `value` change the volume by 1 in the wrong direction. Always pass `value` if you use one of these versions.
+
+## Power
+See [Power on and power off](Standby) for the difference between the two standby modes. On a zone, the request is executed for every room of the zone.
+
+| Request | Parameters | Description |
+|---|---|---|
+| `leaveStandby` | | wake up from standby |
+| `enterManualStandby` | | standby, like pressing the power button |
+| `enterAutomaticStandby` | | ECO mode, the device stays visible for Spotify Connect |
+
+## Zones
+These requests always act on the room given by `id`.
+
+| Request | Parameters | Description |
+|---|---|---|
+| `createZone` | | remove the room from its zone and create a new zone with it |
+| `addToZone` | `zoneId`: name of a room in the target zone or the zone UDN | add the room to an existing zone |
+| `dropFromZone` | | remove the room from its zone |
+
+## Device settings
+These requests always act on the room given by `id`.
+
+| Request | Parameters | Description |
+|---|---|---|
+| `getDeviceSetting` | `key` | read a setting of the device |
+| `setDeviceSetting` | `key`, `value` | change a setting of the device |
+
+## Read data
+Use these with the `/raumserver/data/` path.
+
+| Request | Parameters | Description |
+|---|---|---|
+| `getRendererState` | `id`, `scope`, `onlyVirtual`, `onlyRaumfeld`, `updateId` | state of a zone (or a room with `scope=room`): track, volume, mute, transport state, … Without `id` the states of all zones and rooms are returned. `onlyVirtual=1` returns zones only, `onlyRaumfeld=1` skips devices of other manufacturers |
+| `getZoneConfig` | `updateId` | the current zones and the rooms in them |
+| `getMediaList` | `id`: container id (default `0` = root) | browse the media server, e.g. to find ids for `loadContainer` and `loadSingle` |
+| `getSleepTimerState` | | state of the sleep timer of a zone |
+| `getVersion` | | version of node-raumserver and node-raumkernel |
+
+`getRendererState` and `getZoneConfig` support long polling with `updateId`, see [How to use the server](Usage#long-polling).

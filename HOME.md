@@ -10,12 +10,10 @@ Before starting make sure your Raumfeld system has Spotify's multiroom mode enab
 There won't be an executable installer: [#16](https://github.com/ChriD/node-raumserver/issues/16) 
 
 ### Using the Server
-* [Logging](Logging)
+* [How to use the server](Usage)
+* [Available requests](Requests)
 * [Power on and power off](Standby)
-* How to use the server  
-_not ready yet_
-* View available control and data requests  
-_not ready yet_
+* [Logging](Logging)
 
 [Official Readme](https://github.com/ChriD/node-raumserver/blob/master/README.md)  
 [Changelog](https://github.com/ChriD/node-raumserver/releases)  
