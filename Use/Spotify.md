@@ -62,6 +62,8 @@ A track number ("start with the 3rd track") is not possible: the Raumfeld host i
 
 A station button which stores a Spotify playlist starts with the track which was playing when the button was saved, at the same position. That is why it may start with another track than `loadSpotify`.
 
+To play a station button itself from outside, use the request `loadStationButton`, e.g. `/raumserver/controller/loadStationButton?id=Livingroom&value=1` (see [Station buttons and line in](StationButtons)).
+
 ## Requirements
 
 * **Spotify multiroom mode** has to be enabled in the Raumfeld app (see [Getting started](HOME)). In single room mode Spotify is played by the speaker itself and can't be started from outside.

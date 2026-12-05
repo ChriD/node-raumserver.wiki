@@ -15,6 +15,7 @@ There won't be an executable installer: [#16](https://github.com/ChriD/node-raum
 * [How to use the server](Usage)
 * [Available requests](Requests)
 * [Playing Spotify](Spotify)
+* [Station buttons and line in](StationButtons)
 * [Power on and power off](Standby)
 * [Logging](Logging)
 
