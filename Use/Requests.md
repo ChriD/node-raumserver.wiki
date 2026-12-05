@@ -90,7 +90,7 @@ Use these with the `/raumserver/data/` path.
 
 | Request | Parameters | Description |
 |---|---|---|
-| `getRendererState` | `id`, `scope`, `onlyVirtual`, `onlyRaumfeld`, `updateId` | state of a zone (or a room with `scope=room`): track, volume, mute, transport state, … Without `id` the states of all zones and rooms are returned. `onlyVirtual=1` returns zones only, `onlyRaumfeld=1` skips devices of other manufacturers |
+| `getRendererState` | `id`, `scope`, `onlyVirtual`, `onlyRaumfeld`, `updateId` | state of a zone (or a room with `scope=room`, or a room which is not part of any zone, see [Rooms without a zone](Usage#rooms-without-a-zone)): track, volume, mute, transport state, … Without `id` the states of all zones and rooms are returned. `onlyVirtual=1` returns zones only, `onlyRaumfeld=1` skips devices of other manufacturers |
 | `getZoneConfig` | `updateId` | the current zones and the rooms in them |
 | `getMediaList` | `id`: container id (default `0` = root) | browse the media server, e.g. to find ids for `loadContainer` and `loadSingle` |
 | `getSleepTimerState` | | state of the sleep timer of a zone |

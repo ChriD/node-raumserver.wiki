@@ -15,7 +15,7 @@ http://<server-ip>:<port>/raumserver/data/<request>?<parameters>
 A list of all requests and their parameters can be found on the page [Available requests](Requests).
 
 ## Addressing rooms and zones: `id` and `scope`
-Raumfeld groups rooms into **zones**. All rooms in a zone play the same music. A room which is not part of any zone can't play music until it is added to a zone (e.g. with `createZone`).
+Raumfeld groups rooms into **zones**. All rooms in a zone play the same music. A room which is not part of any zone can't play music until it is added to a zone (e.g. with `createZone`). Exception: with Spotify in single room mode, the room playing Spotify is taken out of its zone, see [Rooms without a zone](#rooms-without-a-zone).
 
 * `id` is the name of a room as shown in the Raumfeld app (e.g. `id=Kitchen`), or the UDN of a room or zone. Room names with spaces have to be URL encoded, e.g. `id=Living%20Room`.
 * By default a request acts on the **whole zone** the room belongs to. `/raumserver/controller/setVolume?id=Kitchen&value=30` changes the volume of the zone Kitchen is in.
@@ -23,6 +23,15 @@ Raumfeld groups rooms into **zones**. All rooms in a zone play the same music. A
 * Playback requests (`play`, `pause`, `loadUri`, …) always act on the zone, because a single room can't play something different from its zone. With `scope=room` they return an error.
 
 **Careful:** if you leave out `id`, most requests are executed for **all zones**. E.g. `/raumserver/controller/pause` pauses every zone.
+
+### Rooms without a zone
+If `id` names a room which is not part of any zone (e.g. a speaker playing Spotify in single room mode), the request acts on the room itself, the same way as with `scope=room`:
+
+* `getRendererState` returns the state of the room. Long polling with `updateId` works as well.
+* Volume, mute and standby requests act on the speaker of the room.
+* Requests which only work on zones (`play`, `pause`, `togglePlayPause`, `sleepTimer`, `loadUri`, …) return an error: `<request> is not allowed to be used with room renderers!`
+
+**Note:** this is only available on the GitHub `master` branch (see [Manual install on a Linux operating system](Linux)). In npm release 0.1.9 all these requests fail with `Media Renderer for id … not found`.
 
 ## Response
 Every request returns a JSON object:

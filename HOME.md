@@ -2,6 +2,8 @@ Raumserver is a webserver which is used to control the Raumfeld Multiroom System
 
 ## Getting started
 Before starting make sure your Raumfeld system has Spotify's multiroom mode enabled even if you have only one speaker. [Otherwise raumserver won't fully work](https://github.com/ChriD/node-raumserver/issues/36). To do so, open the Raumfeld app on your mobile device. Click the three dashes on the upper left corner, select **Spotify** and next to **MULTIROOM MODE** shift the switch to On, so it gets orange colored.
+
+In single room mode, the current `master` branch can at least read the state of the room playing Spotify and change its volume, but it can't control the playback (see [Rooms without a zone](Usage#rooms-without-a-zone)). npm release 0.1.9 can't do either.
 ### Install
 * [Manual install on a Linux operating system](Linux)
 * [Updates](Updates)

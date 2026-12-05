@@ -1,7 +1,16 @@
 # Manual install on a Linux operating system
 
 ## Installing NodeJS
-node-raumserver requires NodeJS 7.6 or above. It was originally developed against NodeJS 7 and 8, which are end-of-life by now. Current LTS versions have not been officially tested yet, so please report any problems in the [issue tracker](https://github.com/ChriD/node-raumserver/issues).
+The NodeJS version you need depends on where you install node-raumserver from:
+
+| Source | What you get | NodeJS |
+|---|---|---|
+| GitHub (`npm install github:ChriD/node-raumserver`) | the current `master` branch with all fixes | 10 or above, tested with NodeJS 10 and 26 |
+| npm registry (`npm install node-raumserver`) | release 0.1.9 from 2022 | 7.6 or above, but it doesn't start on current NodeJS versions |
+
+There is no newer release on the npm registry yet, so we recommend installing from GitHub as described below. Fixes made after release 0.1.9 (e.g. support for current NodeJS versions and for Spotify in single room mode) are only available on `master`.
+
+Please report any problems in the [issue tracker](https://github.com/ChriD/node-raumserver/issues).
 
 The easiest way to get a current NodeJS LTS version on Ubuntu or Debian is the setup script from [NodeSource](https://github.com/nodesource/distributions):
 
@@ -24,7 +33,9 @@ cd <directory you want to install node-raumserver to>
 npm install github:ChriD/node-raumserver
 ```
 
-npm installs node-raumserver as a module, so the server itself ends up in the subfolder `node_modules/node-raumserver`. npm may print warnings about a missing `package.json` in your install directory; they can be ignored.
+This installs the current `master` branch from GitHub. npm installs node-raumserver as a module, so the server itself ends up in the subfolder `node_modules/node-raumserver`. npm may print warnings about a missing `package.json` in your install directory; they can be ignored.
+
+**Note:** `master` still has the version number 0.1.9, the same as the last npm release. The version number alone therefore doesn't tell you which of the two you have installed.
 
 ## Start node-raumserver
 Change into the module folder and start the server from there:
