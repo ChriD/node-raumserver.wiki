@@ -69,6 +69,7 @@ To play a station button itself from outside, use the request `loadStationButton
 * **Spotify multiroom mode** has to be enabled in the Raumfeld app (see [Getting started](HOME)). In single room mode Spotify is played by the speaker itself and can't be started from outside.
 * The Raumfeld system has to be **logged in to Spotify**: play something from the Spotify app to the Raumfeld system once. Without this the zone stays in the state `TRANSITIONING` and nothing plays.
 * The room has to be part of a **zone**. If it is not, create one first with `createZone`.
+* The room must not be in **manual standby**: there the music is loaded but not played. Call `leaveStandby` first. A room in automatic standby (ECO) wakes up by itself. See [Standby and load requests](Standby#standby-and-load-requests), also for older reports that manual standby logs the system out of Spotify.
 
 Once playback runs, the usual requests like `pause`, `next` or `setVolume` work as for any other music.
 
