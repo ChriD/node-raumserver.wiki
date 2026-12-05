@@ -15,5 +15,8 @@ There won't be an executable installer: [#16](https://github.com/ChriD/node-raum
 * [Power on and power off](Standby)
 * [Logging](Logging)
 
+### Development
+* [Debugging with VS Code](Debugging)
+
 [Official Readme](https://github.com/ChriD/node-raumserver/blob/master/README.md)  
 [Changelog](https://github.com/ChriD/node-raumserver/releases)  
