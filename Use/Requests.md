@@ -42,6 +42,7 @@ These requests always act on the zone. `scope=room` is not allowed.
 | `loadContainer` | `value`: container id, `trackNumber` (default 1) | play a container (e.g. an album) of the media server. The ids can be found with `getMediaList` |
 | `loadSingle` | `value`: item id | play a single item (e.g. a track or radio station) of the media server |
 | `loadShuffle` | `value`: container id, `selection` | play a container in shuffle mode |
+| `loadSpotify` | `value`: Spotify uri or link, `trackUri`, `position` | play a Spotify album, playlist or track. Needs Spotify multiroom mode, see [Playing Spotify](Spotify) |
 | `loadLineIn` | `room` or `value`: room name | play the line in of the given room |
 | `AddCurrentItemToPlaylist` | `playlist`: playlist name | add the track which is playing to a playlist. Note the capital A |
 
