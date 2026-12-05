@@ -25,11 +25,12 @@ Raumfeld groups rooms into **zones**. All rooms in a zone play the same music. A
 **Careful:** if you leave out `id`, most requests are executed for **all zones**. E.g. `/raumserver/controller/pause` pauses every zone.
 
 ### Rooms without a zone
-If `id` names a room which is not part of any zone (e.g. a speaker playing Spotify in single room mode), the request acts on the room itself, the same way as with `scope=room`:
+If `id` names a room which is not part of any zone (e.g. a speaker playing Spotify in single room mode), the request acts on the speaker of the room itself:
 
 * `getRendererState` returns the state of the room. Long polling with `updateId` works as well.
 * Volume, mute and standby requests act on the speaker of the room.
-* Requests which only work on zones (`play`, `pause`, `togglePlayPause`, `sleepTimer`, `loadUri`, …) return an error: `<request> is not allowed to be used with room renderers!`
+* Playback control works too: `play`, `pause`, `stop`, `togglePlayPause`, `next`, `prev`, `seek` and `setPlayMode`. The speaker only supports absolute positions, so `seek` with `relative=1` fails with `Seek mode not supported (710)`. If the speaker has nothing to play, it rejects the request with `Action … is currently not allowed (701)`.
+* Requests which need a zone (`seekToTrack`, `sleepTimer`, `loadUri`, `loadPlaylist`, …) return an error: `<request> is not allowed to be used with room renderers!`
 
 **Note:** this is only available on the GitHub `master` branch (see [Manual install on a Linux operating system](Linux)). In npm release 0.1.9 all these requests fail with `Media Renderer for id … not found`.
 
