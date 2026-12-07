@@ -2,7 +2,7 @@
 
 If you start node-raumserver by hand with `node raumserver.js`, it stops as soon as you close the terminal or SSH session, and it doesn't come back after a reboot. To keep it running permanently, let the operating system start it.
 
-Whatever you use to start it, node-raumserver has to run **in its module folder** (`<install directory>/node_modules/node-raumserver`). It reads `config/default.json` and writes the `logs` folder relative to the current working directory (see [Logging](Logging)). If it's started from another folder, it ignores your configuration and uses the defaults.
+Whatever you use to start it, node-raumserver has to run **in its module folder** (`<install directory>/node_modules/node-raumserver`). It reads `config/default.json` and writes the log files into the folder set with `logpath`, by default `./logs` relative to the current working directory (see [Logging](Logging)). If it's started from another folder, it ignores your configuration and uses the defaults.
 
 ## Linux with systemd
 Most current Linux distributions (Ubuntu, Debian, Raspberry Pi OS, …) use systemd.
@@ -72,7 +72,7 @@ Things to watch out for:
   ```
   Use the path that `which node` prints in an SSH session. Create a `logs` folder in the module folder if you want a log, see [Logging](Logging).
 * **Line endings:** Save the scripts with Unix line endings (LF). Scripts saved with Windows line endings (CRLF) fail with errors like `$'\r': command not found`.
-* **Disk space:** If you use [forever](https://github.com/foreversd/forever) to keep the process running, as the guide does, it writes its own logs to `/root/.forever`. These can fill up the system partition and block DSM updates; the guide describes how to clean them up. Old node-raumserver log files are not deleted automatically either (see [Logging](Logging)).
+* **Disk space:** If you use [forever](https://github.com/foreversd/forever) to keep the process running, as the guide does, it writes its own logs to `/root/.forever`. These can fill up the system partition and block DSM updates; the guide describes how to clean them up. node-raumserver deletes its own log files after 7 days (`logkeepdays`, see [Logging](Logging)), but `exceptions.log` keeps growing.
 
 ## Raumfeld devices
 The user in #82 first tried to install node-raumserver directly on a Teufel Stereo One M, but newer firmware versions restrict SSH access to the devices, so this isn't possible there. Run node-raumserver on another device in the same network instead (e.g. a Raspberry Pi or a NAS).
