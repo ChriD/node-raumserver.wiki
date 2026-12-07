@@ -6,6 +6,7 @@ Before starting make sure your Raumfeld system has Spotify's multiroom mode enab
 In single room mode, the current `master` branch can read the state of the room playing Spotify, change its volume and control the playback (play, pause, next, …), but it can't load other music into that room (see [Rooms without a zone](Usage#rooms-without-a-zone)). npm release 0.1.9 can't do any of this.
 ### Install
 * [Manual install on a Linux operating system](Linux)
+* [Start node-raumserver automatically](Autostart)
 * [Updates](Updates)
 * [Configuration options](Config)
 

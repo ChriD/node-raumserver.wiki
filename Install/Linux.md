@@ -46,3 +46,5 @@ node raumserver.js
 ```
 
 node-raumserver will startup and use port 8080, which is the default port. You can change that in the file `config/default.json`, see [Configuration options](Config).
+
+The server stops when you close the terminal. To start it automatically at boot, see [Start node-raumserver automatically](Autostart).
