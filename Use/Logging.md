@@ -44,11 +44,18 @@ The option `logpath` in _config/default.json_ is currently ignored, so the logs 
 ## Log files and rotation
 node-raumserver writes two kinds of files into the logs folder:
 
-* `app.<date-time>.log`: the regular log. A new file is started automatically based on date and time (log rotation), so the log does not grow into one huge file.
+* `app.<date>.log`: the regular log. A new file is started every day (log rotation, the date is in UTC like the timestamps in the file), so the log does not grow into one huge file.
 * `exceptions.log`: unhandled exceptions.
 
-Old log files are **not** deleted automatically. If node-raumserver runs permanently (e.g. on a Raspberry Pi), clean up the logs folder from time to time, e.g. with a cron job that deletes files older than 14 days:
-
-```bash
-find /home/user/raumserver/node_modules/node-raumserver/logs -name "app.*.log" -mtime +14 -delete
+Log files older than 7 days are deleted automatically, at the start and whenever a new day begins. The number of days is set with `logkeepdays` in _config/default.json_, 0 keeps all files:
+```JSON
+{
+    "raumserver": {
+        //...
+        "logkeepdays" : 7
+    }
+    //...
+}
 ```
+
+`exceptions.log` is not rotated and not deleted. If it gets too big, delete it; node-raumserver creates it again when needed.

@@ -6,7 +6,8 @@
     "raumserver": {
         "port" : 8080,
         "loglevel" : 2,
-        "logpath" : "./logs"
+        "logpath" : "./logs",
+        "logkeepdays" : 7
     },
     "raumfeld": {
         "raumfeldHost"              : "0.0.0.0",
@@ -33,6 +34,9 @@ how detailed the log output is. 0=error, 1=warnings, 2=info, 3=verbose, 4=debug,
 ### logpath
 the folder the log files are written to.  
 **Note:** this option is currently ignored and the logs are always written to `./logs` in the current working directory, see [#77](https://github.com/ChriD/node-raumserver/issues/77).
+
+### logkeepdays
+how many days the log files are kept. Older `app.*.log` files are deleted at the start and whenever a new day begins. 0 keeps all files. Default: 7. See [Logging](Logging).
 
 ## raumfeld
 ### raumfeldHost
