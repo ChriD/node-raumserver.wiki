@@ -43,7 +43,7 @@ These requests always act on the zone. `scope=room` is not allowed.
 | `loadSingle` | `value`: item id | play a single item (e.g. a track or radio station) of the media server |
 | `loadShuffle` | `value`: container id, `selection` | play a container in shuffle mode |
 | `loadSpotify` | `value`: Spotify uri or link, `trackUri`, `position` | play a Spotify album, playlist or track. Needs Spotify multiroom mode, see [Playing Spotify](Spotify) |
-| `loadLineIn` | `room` or `value`: room name | play the line in of the given room, see [Station buttons and line in](StationButtons#line-in) |
+| `loadLineIn` | `room` or `value`: room name | play the line in of the given room, by default of the room in `id`, see [Station buttons and line in](StationButtons#line-in) |
 | `loadStationButton` | `value`: button number (1, 2, 3, ...) or `lineIn`, `room` | play what is stored on a station button, the same as pressing the button. The buttons of the room given in `id` are used, or those of `room` (needed if `id` is a zone UDN). `value=lineIn` plays the line in of that room. See [Station buttons and line in](StationButtons) |
 | `AddCurrentItemToPlaylist` | `playlist`: playlist name | add the track which is playing to a playlist. Note the capital A |
 

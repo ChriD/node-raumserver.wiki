@@ -36,13 +36,14 @@ Speakers with a line in (e.g. Stereo M, Stereo L) can play what is plugged in th
 
 * `id`: the room (or the zone) in which the line in is played. The room has to be part of a zone.
 * `value` of `loadLineIn` (or `room`): the room whose line in is played.
-* With `loadStationButton`, `room` can be left out to play the line in of the room in `id`, like the line in button on the speaker:
+* `room` (or with `loadLineIn` `value`) can be left out to play the line in of the room in `id`, like the line in button on the speaker. This needs the current `master` branch; with npm release 0.1.9 `loadLineIn` always needs `value` or `room`:
 
 ```URL
+/raumserver/controller/loadLineIn?id=Livingroom
 /raumserver/controller/loadStationButton?id=Livingroom&value=lineIn
 ```
 
-`loadLineIn` is part of npm release 0.1.9, `loadStationButton` only of the current `master` branch. Both play the same. `loadStationButton` answers with `Room '<room>' has no line in` if the room has no speaker with a line in, and it sends the metadata along, so the zone shows the speaker name as title.
+`loadLineIn` is part of npm release 0.1.9, `loadStationButton` only of the current `master` branch. Both play the same. On the current `master` branch both answer with `Room '<room>' has no line in` if the room has no speaker with a line in, and they send the metadata along, so the zone shows the speaker name as title.
 
 ### Line in and audio delay
 Another way to start the line in is a Raumfeld playlist which contains it, loaded with `loadPlaylist`. A user reported in [#68](https://github.com/ChriD/node-raumserver/issues/68#issuecomment-544242455) that with such a playlist the sound of a TV was delayed (lips and sound not in sync), and that the delay was gone when the line in was loaded directly. So for a TV use `loadLineIn` or `loadStationButton` instead of a playlist.
