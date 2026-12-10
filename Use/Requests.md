@@ -77,6 +77,22 @@ http://192.168.0.10:8080/raumserver/controller/setEqualizer?id=Kitchen&high=-2&l
 
 **Raw values:** instead of a step, `setEqualizer` also takes the raw value of the speaker with `highDB`, `midDB` and `lowDB` (-1536 to 1536, step × 153.6). The speaker rounds a raw value to the nearest step, e.g. `100` becomes `154` (step 1). Use either the step or the raw value of a band, not both.
 
+## Balance
+The balance between the left and the right channel of a room. Like the equalizer, these requests always act on the room given by `id`, not on a zone.
+
+| Request | Parameters | Description |
+|---|---|---|
+| `setBalance` | `value`: -100 to 100, `relative` | change the balance: `-100` is fully left, `0` the center, `100` fully right (the same as in the Raumfeld app). With `relative=1`, `value` is added to the current balance |
+| `getBalance` | | read the balance, returns `value` and the raw value `Balance` |
+
+How fine the balance can be set depends on the speaker. A Raumfeld Stereo L has steps of about 1 % (e.g. `value=10` becomes `9`), a Teufel Stereo M only has 12 steps on each side and rounds to the nearest one (e.g. `value=4` becomes `0`, `value=10` becomes `8`). `getBalance` returns the value the speaker really uses. After `setBalance` the speaker needs a short moment until `getBalance` returns it.
+
+```
+http://192.168.0.10:8080/raumserver/controller/setBalance?id=Kitchen&value=-20
+```
+
+**Raw values:** instead of `value`, `setBalance` also takes the raw value of the speaker with `raw` (-3072 to 3072, `value` × 30.72). The raw balance is also part of `getRendererState` with `scope=room`.
+
 ## Power
 See [Power on and power off](Standby) for the difference between the two standby modes. On a zone, the request is executed for every room of the zone.
 
