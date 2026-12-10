@@ -61,6 +61,22 @@ These requests always act on the zone. `scope=room` is not allowed.
 
 **Note:** in version 0.1.9 and older, `volumeUp` and `volumeDown` without `value` change the volume by 1 in the wrong direction. Always pass `value` if you use one of these versions.
 
+## Equalizer
+Treble (`high`), mid (`mid`) and bass (`low`) of a room, the same as the equalizer in the Raumfeld app. These requests always act on the room given by `id`, not on a zone.
+
+| Request | Parameters | Description |
+|---|---|---|
+| `setEqualizer` | `high`, `mid`, `low`: -10 to 10 | change the equalizer. Values which are not given keep their current value |
+| `getEqualizer` | | read the equalizer, returns `high`, `mid` and `low` and the raw values `HighDB`, `MidDB` and `LowDB` |
+
+The values are the steps of the sliders in the Raumfeld app: `0` is neutral, `-10` and `10` are the minimum and maximum (probably -6 dB and +6 dB, so 0.6 dB per step). After `setEqualizer` the speaker needs a short moment (about half a second) until `getEqualizer` returns the new values.
+
+```
+http://192.168.0.10:8080/raumserver/controller/setEqualizer?id=Kitchen&high=-2&low=5
+```
+
+**Raw values:** instead of a step, `setEqualizer` also takes the raw value of the speaker with `highDB`, `midDB` and `lowDB` (-1536 to 1536, step × 153.6). The speaker rounds a raw value to the nearest step, e.g. `100` becomes `154` (step 1). Use either the step or the raw value of a band, not both.
+
 ## Power
 See [Power on and power off](Standby) for the difference between the two standby modes. On a zone, the request is executed for every room of the zone.
 
